@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Smart Weather Forecast</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="body"
+    class="min-h-screen bg-gradient-to-br from-blue-500 to-indigo-700 text-white">
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 container mx-auto px-4 py-8">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+
+            <h1 class="text-5xl font-bold mb-3">
+                <i class="fas fa-cloud-sun"></i>
+                SkyCast
+            </h1>
+
+            <p class="text-lg opacity-90">
+                Smart Weather Forecast Application
+            </p>
+
+        </header>
+
+        <!-- Search Section -->
+        <section
+            class="glass-card max-w-4xl mx-auto p-6 rounded-2xl mb-8">
+
+            <div
+                class="flex flex-col md:flex-row gap-4">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name..."
+                    class="flex-1 px-4 py-3 rounded-lg text-black outline-none">
+
+                <button
+                    id="searchBtn"
+                    class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
+
+                    <i class="fas fa-search"></i>
+                    Search
+
+                </button>
+
+                <button
+                    id="locationBtn"
+                    class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-semibold transition">
+
+                    <i class="fas fa-location-dot"></i>
+                    My Location
+
+                </button>
+
+            </div>
+
+            <!-- Recent Searches -->
+            <div class="mt-4">
+
+                <select
+                    id="recentSearches"
+                    class="hidden w-full md:w-72 px-4 py-3 rounded-lg text-black">
+
+                    <option value="">
+                        Recent Searches
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- Error Message -->
+        <div
+            id="errorMessage"
+            class="hidden bg-red-600 text-white text-center p-4 rounded-xl max-w-3xl mx-auto mb-6">
+        </div>
+
+        <!-- Loader -->
+        <div
+            id="loader"
+            class="hidden text-center my-8">
+
+            <div class="loader mx-auto"></div>
+
+            <p class="mt-3 text-lg">
+                Fetching Weather Data...
+            </p>
+
+        </div>
+
+        <!-- Alert Section -->
+        <div
+            id="weatherAlert"
+            class="hidden max-w-4xl mx-auto mb-6">
+        </div>
+
+        <!-- Current Weather -->
+        <section
+            id="weatherSection"
+            class="hidden glass-card max-w-5xl mx-auto p-8 rounded-2xl mb-8">
+
+            <div
+                class="flex flex-col lg:flex-row items-center justify-between gap-6">
+
+                <div>
+
+                    <h2
+                        id="cityName"
+                        class="text-4xl font-bold">
+                    </h2>
+
+                    <p
+                        id="dateTime"
+                        class="opacity-80 mt-2">
+                    </p>
+
+                </div>
+
+                <div class="text-center">
+
+                    <img
+                        id="weatherIcon"
+                        src=""
+                        alt="Weather Icon"
+                        class="mx-auto w-28">
+
+                    <h3
+                        id="weatherCondition"
+                        class="text-2xl font-semibold">
+                    </h3>
+
+                </div>
+
+                <div class="text-center">
+
+                    <div
+                        id="temperature"
+                        class="text-6xl font-bold">
+                    </div>
+
+                    <button
+                        id="unitToggle"
+                        class="mt-3 bg-white text-black px-4 py-2 rounded-lg">
+
+                        °C / °F
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Weather Details -->
+
+            <div
+                class="grid md:grid-cols-4 gap-6 mt-10">
+
+                <div class="detail-card">
+
+                    <i class="fas fa-temperature-half"></i>
+
+                    <h4>Feels Like</h4>
+
+                    <p id="feelsLike"></p>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <i class="fas fa-droplet"></i>
+
+                    <h4>Humidity</h4>
+
+                    <p id="humidity"></p>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <i class="fas fa-wind"></i>
+
+                    <h4>Wind Speed</h4>
+
+                    <p id="windSpeed"></p>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <i class="fas fa-gauge-high"></i>
+
+                    <h4>Pressure</h4>
+
+                    <p id="pressure"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Forecast Section -->
+
+        <section
+            id="forecastSection"
+            class="hidden max-w-6xl mx-auto">
+
+            <h2
+                class="text-3xl font-bold text-center mb-8">
+
+                5-Day Forecast
+
+            </h2>
+
+            <div
+                id="forecastCards"
+                class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

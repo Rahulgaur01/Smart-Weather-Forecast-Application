@@ -1,0 +1,329 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.6s ease;
+    overflow-x: hidden;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 0;
+}
+
+/* =========================
+   GLASS EFFECT
+========================= */
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   WEATHER DETAIL CARDS
+========================= */
+
+.detail-card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px);
+}
+
+.detail-card i {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.detail-card h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.detail-card p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* =========================
+   FORECAST CARDS
+========================= */
+
+.forecast-card {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: scale(1.04);
+}
+
+.forecast-card img {
+    width: 60px;
+    margin: auto;
+}
+
+.forecast-card h3 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.forecast-card p {
+    margin-top: 5px;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255,255,255,0.3);
+    border-top: 6px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   WEATHER ALERTS
+========================= */
+
+.alert-card {
+    padding: 20px;
+    border-radius: 18px;
+    font-weight: bold;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.alert-hot {
+    background: rgba(255, 87, 34, 0.9);
+}
+
+.alert-cold {
+    background: rgba(33, 150, 243, 0.9);
+}
+
+.alert-normal {
+    background: rgba(76, 175, 80, 0.9);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+#unitToggle {
+    font-weight: 600;
+}
+
+#unitToggle:hover {
+    background: #f5f5f5;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select {
+    border: none;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+#errorMessage {
+    animation: fadeIn 0.3s ease;
+    font-weight: 600;
+}
+
+/* =========================
+   WEATHER THEMES
+========================= */
+
+/* Sunny */
+
+.sunny-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #f6d365,
+            #fda085
+        );
+}
+
+/* Cloudy */
+
+.cloudy-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #757f9a,
+            #d7dde8
+        );
+}
+
+/* Rainy */
+
+.rainy-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #4b79a1,
+            #283e51
+        );
+}
+
+/* Snow */
+
+.snow-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #e6dada,
+            #274046
+        );
+}
+
+/* Thunderstorm */
+
+.storm-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #232526,
+            #414345
+        );
+}
+
+/* Night */
+
+.night-bg {
+    background:
+        linear-gradient(
+            135deg,
+            #141e30,
+            #243b55
+        );
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.15);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.5);
+    border-radius: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    #temperature {
+        font-size: 3.5rem;
+    }
+
+    h1 {
+        font-size: 2.7rem !important;
+    }
+
+    .glass-card {
+        padding: 20px !important;
+    }
+
+    .detail-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #temperature {
+        font-size: 3rem;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    .forecast-card {
+        padding: 15px;
+    }
+}
